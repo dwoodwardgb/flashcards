@@ -6,11 +6,11 @@ const env = loadEnv(mode, process.cwd(), "");
 
 export const dbConfig = {
   main: {
-    path: env.DB_URL ?? process.env.URL,
+    path: env.DB_URL,
     migrations: "./drizzle/main",
   },
   metrics: {
-    path: env.METRICS_DB_URL ?? process.env.ANALYTICS_DB_PATH,
+    path: env.METRICS_DB_URL,
     migrations: "./drizzle/metrics",
   },
 };

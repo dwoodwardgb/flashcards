@@ -7,16 +7,13 @@ const server = startServer();
 gracefulShutdown(server.server.server, {
   signals: "SIGINT SIGTERM",
   timeout: 10_000,
-  onShutdown: async (signal) => {
+  onShutdown: (signal) => {
     console.log(`Cleanup initiated by ${signal}`);
-    const shutdownPromises = [];
-    for (const hook of globalThis.__shutdownHooks) {
-      const res = hook();
-      if (res instanceof Promise) {
-        shutdownPromises.push(res);
-      }
+    try {
+      globalThis.__app?.close();
+    } catch (e) {
+      console.error(e);
     }
-    await Promise.allSettled(shutdownPromises);
   },
   finally: () => {
     console.log("Server gracefully shut down.");

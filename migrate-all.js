@@ -7,11 +7,11 @@ import { dbConfig } from "./dbs.config.js";
 async function runMigrations() {
   console.log("⏳ Running deployment migrations...");
 
-  const mainClient = new DatabaseSync(dbConfig.main.path);
-  migrate(drizzle({ client: mainClient }), {
-    migrationsFolder: dbConfig.main.migrations,
-  });
-  mainClient.close();
+  // const mainClient = new DatabaseSync(dbConfig.main.path);
+  // migrate(drizzle({ client: mainClient }), {
+  //   migrationsFolder: dbConfig.main.migrations,
+  // });
+  // mainClient.close();
 
   const analyticsClient = new DatabaseSync(dbConfig.metrics.path);
   migrate(drizzle({ client: analyticsClient }), {

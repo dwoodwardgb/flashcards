@@ -1,26 +1,31 @@
 ---
-import { listVitals } from "../lib/db";
+const {
+  app: { metricsDb },
+} = Astro.locals;
 
-interface VitalRow {
-  name: string;
-  value: number;
-  delta: number;
-  rating: string | null;
-  navigation_type: string | null;
-  created_at: string;
-}
-
-const rows = listVitals.all() as VitalRow[];
+const rows = metricsDb.selectMetrics.all();
 ---
+
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>Web Vitals Admin</title>
     <style>
-      table { border-collapse: collapse; width: 100%; font-family: monospace; }
-      th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
-      th { background: #f3f3f3; }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: monospace;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 6px 10px;
+        text-align: left;
+      }
+      th {
+        background: #f3f3f3;
+      }
     </style>
   </head>
   <body>
@@ -29,6 +34,7 @@ const rows = listVitals.all() as VitalRow[];
     <table>
       <thead>
         <tr>
+          <th>Client ID</th>
           <th>Name</th>
           <th>Value</th>
           <th>Delta</th>
@@ -38,16 +44,19 @@ const rows = listVitals.all() as VitalRow[];
         </tr>
       </thead>
       <tbody>
-        {rows.map((row) => (
-          <tr>
-            <td>{row.name}</td>
-            <td>{row.value}</td>
-            <td>{row.delta}</td>
-            <td>{row.rating ?? ""}</td>
-            <td>{row.navigation_type ?? ""}</td>
-            <td>{row.created_at}</td>
-          </tr>
-        ))}
+        {
+          rows.map((row) => (
+            <tr>
+              <td>{row.id}</td>
+              <td>{row.name}</td>
+              <td>{row.value}</td>
+              <td>{row.delta}</td>
+              <td>{row.rating ?? ""}</td>
+              <td>{row.navigation_type ?? ""}</td>
+              <td>{row.created_at}</td>
+            </tr>
+          ))
+        }
       </tbody>
     </table>
   </body>

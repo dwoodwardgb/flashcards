@@ -1,35 +1,33 @@
 import type { APIRoute } from "astro";
-import { randomUUID } from "node:crypto";
-import { insertVital } from "../../lib/db";
+import z from "zod";
+import { webVitals } from "../../db/metrics/schema";
 
-interface WebVitalMetric {
-  name?: string;
-  value?: number;
-  delta?: number;
-  rating?: string;
-  navigationType?: string;
-}
+const newMetricSchema = z.object({
+  _id: z.string().default(""),
+  id: z.string(),
+  name: z.string(),
+  value: z.number(),
+  delta: z.number(),
+  rating: z.string().nullable().default(null),
+  navigation_type: z.string().nullable().default(null),
+});
 
-export const POST: APIRoute = async ({ request }) => {
-  let metric: WebVitalMetric;
-  try {
-    metric = JSON.parse(await request.text());
-  } catch {
-    return new Response("Invalid JSON", { status: 400 });
+export const POST: APIRoute = async ({ request, locals }) => {
+  const {
+    success,
+    data: metric,
+    error,
+  } = newMetricSchema.safeParse(await request.json());
+
+  if (!success) {
+    return new Response(`Bad payload: ${error.message}`, { status: 400 });
   }
 
-  if (!metric.name || typeof metric.value !== "number") {
-    return new Response("Missing metric name or value", { status: 400 });
-  }
+  // we add _id here, because it's the only way to make _id recaulculated on each insert (since the insert is preapred)
+  // otherwise it gets cached by the first
+  metric._id = crypto.randomUUID();
 
-  insertVital.run(
-    randomUUID(),
-    metric.name,
-    metric.value,
-    metric.delta ?? 0,
-    metric.rating ?? null,
-    metric.navigationType ?? null,
-  );
+  locals.app.metricsDb.insertMetric.all(metric);
 
   return new Response(null, { status: 204 });
 };

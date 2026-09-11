@@ -1,6 +1,7 @@
 - [ ] deploy (and get that working)
+- [ ] Show off unit and integration test patterns
 - [ ] setup drizzle, sessions, users
-  - Use better-auth with advanced join and a preferences query in customSession
+  - [ ] Use better-auth with advanced join and a preferences query in customSession
   - [ ] Decide on password or passkeys
 - [ ] setup theme preference crud
 - [ ] implement layouts

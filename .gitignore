@@ -19,5 +19,5 @@ pnpm-debug.log*
 .idea/
 
 # runtime database
-vitals.db
-vitals.db-*
+metrics.db
+metrics.db-*
