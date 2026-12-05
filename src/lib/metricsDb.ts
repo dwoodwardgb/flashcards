@@ -2,6 +2,7 @@ import { drizzle } from "drizzle-orm/node-sqlite";
 import { sql } from "drizzle-orm";
 import { webVitals } from "../db/metrics/schema";
 
+// TODO: export the schema as a field
 export class MetricsDb {
   db;
   selectMetrics;

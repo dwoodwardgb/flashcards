@@ -7,3 +7,36 @@
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+@utility pt-safe {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+@utility pb-safe {
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+@utility pl-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+@utility pr-safe {
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+.nav > * {
+  padding: 4px 8px;
+}
+
+.form button[type="submit"] {
+  padding: 4px;
+  border: solid 1px gray;
+  margin-left: auto;
+}
+
+.form-group {
+  display: block;
+  margin-top: 8px;
+}
+.form-group input {
+  display: block;
+  border: solid 1px gray;
+  width: 100%;
+}

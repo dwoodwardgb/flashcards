@@ -1,0 +1,13 @@
+---
+const {
+  app: { betterAuth },
+} = Astro.locals;
+
+const result = await betterAuth.api.signOut({
+  headers: Astro.request.headers,
+});
+
+Astro.cookies.delete("better-auth.session_token");
+
+return Astro.redirect("/login");
+---

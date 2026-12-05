@@ -44,19 +44,17 @@ const rows = metricsDb.selectMetrics.all();
         </tr>
       </thead>
       <tbody>
-        {
-          rows.map((row) => (
-            <tr>
-              <td>{row.id}</td>
-              <td>{row.name}</td>
-              <td>{row.value}</td>
-              <td>{row.delta}</td>
-              <td>{row.rating ?? ""}</td>
-              <td>{row.navigation_type ?? ""}</td>
-              <td>{row.created_at}</td>
-            </tr>
-          ))
-        }
+        {rows.map((row) => (
+          <tr>
+            <td>{row.id}</td>
+            <td>{row.name}</td>
+            <td>{row.value}</td>
+            <td>{row.delta}</td>
+            <td>{row.rating ?? ""}</td>
+            <td>{row.navigation_type ?? ""}</td>
+            <td>{row.created_at}</td>
+          </tr>
+        ))}
       </tbody>
     </table>
   </body>

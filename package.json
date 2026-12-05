@@ -20,11 +20,12 @@
   },
   "dependencies": {
     "@astrojs/node": "^11.1.4",
-    "@astrojs/react": "^6.0.4",
+    "@astrojs/react": "^7.1.9",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "astro": "^7.2.4",
+    "better-auth": "^1.7.29",
     "drizzle-orm": "^1.0.0-rc.4",
     "http-graceful-shutdown": "^4.0.0",
     "react": "^19.2.8",
@@ -37,7 +38,7 @@
     "@types/node": "^24.0.0",
     "drizzle-kit": "^1.0.0-rc.4",
     "prettier": "^3.9.6",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3",
     "vite": "^8.2.2"
   },

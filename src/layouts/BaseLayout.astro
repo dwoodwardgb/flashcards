@@ -4,7 +4,7 @@ import WebVitals from "../components/WebVitals.astro";
 import { WEB_VITALS } from "astro:env/server";
 
 const { title } = Astro.props;
-const { isDark } = Astro.locals;
+const { isDark, isLoggedIn } = Astro.locals;
 ---
 
 <html lang="en" class:list={["min-h-svh", { dark: isDark }]}>
@@ -23,16 +23,53 @@ const { isDark } = Astro.locals;
 
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
   <body class="min-h-svh dark:bg-gray-950 dark:text-white">
-    <header></header>
-    <main>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:shadow-lg"
+    >
+      Skip to content
+    </a>
+
+    <header class="md:flex justify-between">
+      <nav aria-label="main" class="flex justify-around nav">
+        <a href="/">Home</a>
+        <button>Theme</button>
+        {!isLoggedIn && <a href="/login">Log In</a>}
+        {isLoggedIn && <a href="/logout">Log Out</a>}
+        <a>Profile</a>
+      </nav>
+
+      {isLoggedIn && (
+        <nav
+          aria-label="dictionary"
+          class:list={[
+            "flex justify-around nav",
+            // bottom nav on mobile
+            "fixed bottom-0 left-0 right-0 z-100 pb-safe",
+            // "normal" nav on desktop
+            "md:static md:pb-0",
+          ]}
+        >
+          <a>Words</a>
+          <a>Search</a>
+          <a>Add</a>
+          <a>Quiz</a>
+          <a>Settings</a>
+        </nav>
+      )}
+    </header>
+
+    <main id="main" tabindex="-1" class="pr-safe pl-safe pb-[5rem] md:pb-0">
       <slot />
     </main>
-    <footer></footer>
 
     {WEB_VITALS && <WebVitals />}
   </body>

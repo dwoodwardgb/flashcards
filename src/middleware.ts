@@ -6,6 +6,7 @@ declare global {
   namespace App {
     interface Locals {
       isDark: boolean;
+      isLoggedIn: boolean;
       app: App;
     }
   }
@@ -17,13 +18,21 @@ declare global {
 
 if (globalThis.__app) {
   globalThis.__app.close();
-  globalThis.__app = undefined;
+  (globalThis.__app as any) = undefined;
 }
 globalThis.__app = new App(env);
 
 export const onRequest = defineMiddleware(async (context, next) => {
-  context.locals.app = globalThis.__app!;
+  const app = globalThis.__app!;
 
+  // better auth handlers
+  if (context.url.pathname.startsWith("/api/auth/")) {
+    return app.betterAuth.handler(context.request);
+  }
+
+  // setting astro locals
+  context.locals.app = app;
+  context.locals.isLoggedIn = context.cookies.has("better-auth.session_token");
   context.locals.isDark =
     context.request.headers.get("Sec-CH-Prefers-Color-Scheme") === "dark";
 

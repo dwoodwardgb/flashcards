@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import { actions, isInputError } from "astro:actions";
+
+const result = Astro.getActionResult(actions.signup);
+
+if (result?.data?.success) {
+  const redirectHeaders = new Headers({ Location: "/" });
+  for (const cookie of result.data.cookies) {
+    redirectHeaders.append("Set-Cookie", cookie);
+  }
+  return new Response(null, { status: 302, headers: redirectHeaders });
+}
+---
+
+<BaseLayout title="Signup">
+  <div role="presentation" class="max-w-sm mx-auto">
+    <a href="/login">Looking for login?</a>
+    <form method="post" action={actions.signup} class="flex flex-col form mt-4">
+      <label class="form-group">
+        Email
+        <input type="email" name="email" required />
+      </label>
+      <label class="form-group">
+        Password
+        <input type="password" name="password" required />
+      </label>
+      <button type="submit" class="mt-4">
+        Signup
+      </button>
+    </form>
+  </div>
+</BaseLayout>
