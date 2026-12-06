@@ -21,10 +21,6 @@
   padding-right: max(1rem, env(safe-area-inset-right));
 }
 
-.nav > * {
-  padding: 4px 8px;
-}
-
 .form button[type="submit"] {
   padding: 4px;
   border: solid 1px gray;
@@ -39,4 +35,110 @@
   display: block;
   border: solid 1px gray;
   width: 100%;
+}
+
+:root {
+  --nav-bg: #ffffff;
+  --nav-border: #eeeeee;
+  --nav-fg: #999999;
+  --nav-accent: #667eea;
+  --nav-accent-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --nav-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  --nav-badge: #ff4757;
+}
+
+.dark {
+  --nav-bg: #111827;
+  --nav-border: #1f2937;
+  --nav-fg: #9ca3af;
+  --nav-accent: #a5b4fc;
+  --nav-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.top-nav {
+  color: white;
+  background: var(--nav-accent-gradient);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.bottom-nav {
+  background: var(--nav-bg);
+  border-top: 1px solid var(--nav-border);
+  box-shadow: var(--nav-shadow);
+}
+
+.nav-item {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-icon {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--nav-fg);
+  transition: color 0.2s;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--nav-fg);
+  transition: color 0.2s;
+}
+
+.nav-item.active .nav-icon,
+.nav-item.active .nav-label,
+.nav-item.nav-add .nav-label {
+  color: var(--nav-accent);
+}
+
+.nav-item.active .nav-label,
+.nav-item.nav-add .nav-label {
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  background: var(--nav-accent-gradient);
+  border-radius: 0 0 3px 3px;
+}
+
+.nav-item.nav-add .nav-icon {
+  font-size: 24px;
+  color: white;
+  background: var(--nav-accent-gradient);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.nav-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  background: var(--nav-badge);
+}
+
+@media (width >= 48rem) {
+  .bottom-nav {
+    background: transparent;
+    border-top: 0;
+    box-shadow: none;
+  }
+
+  .bottom-nav .nav-label,
+  .bottom-nav .nav-item.active .nav-label,
+  .bottom-nav .nav-item.nav-add .nav-label {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .bottom-nav .nav-item.active::before {
+    display: none;
+  }
 }

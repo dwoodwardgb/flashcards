@@ -5,6 +5,20 @@ import { WEB_VITALS } from "astro:env/server";
 
 const { title } = Astro.props;
 const { isDark, isLoggedIn } = Astro.locals;
+
+type NavItem = { icon: string; label: string; add?: boolean };
+
+const navItemLayout =
+  "nav-item relative flex flex-col items-center gap-1 px-3 py-1";
+const actionItemLayout = [navItemLayout, "md:order-last"];
+
+const navItems: NavItem[] = [
+  { icon: "📚", label: "Words" },
+  { icon: "🔎", label: "Search" },
+  { icon: "+", label: "Add", add: true },
+  { icon: "🎓", label: "Quiz" },
+  { icon: "⚙", label: "Settings" },
+];
 ---
 
 <html lang="en" class:list={["min-h-svh", { dark: isDark }]}>
@@ -38,31 +52,56 @@ const { isDark, isLoggedIn } = Astro.locals;
       Skip to content
     </a>
 
-    <header class="md:flex justify-between">
-      <nav aria-label="main" class="flex justify-around nav">
-        <a href="/">Home</a>
-        <button>Theme</button>
-        {!isLoggedIn && <a href="/login">Log In</a>}
-        {isLoggedIn && <a href="/logout">Log Out</a>}
-        <a>Profile</a>
+    <header class="top-nav pt-safe pb-4 md:flex md:items-center">
+      <nav aria-label="main" class="flex flex-1 justify-around md:contents">
+        <a href="/" class:list={[navItemLayout, "md:mr-auto"]}>
+          Home
+        </a>
+        <button class:list={actionItemLayout}>Theme</button>
+        {!isLoggedIn && (
+          <a href="/login" class:list={actionItemLayout}>
+            Log In
+          </a>
+        )}
+        {isLoggedIn && (
+          <a href="/logout" class:list={actionItemLayout}>
+            Log Out
+          </a>
+        )}
       </nav>
 
       {isLoggedIn && (
         <nav
           aria-label="dictionary"
           class:list={[
-            "flex justify-around nav",
+            "bottom-nav flex items-center justify-around pt-2 md:pt-0 pb-safe",
             // bottom nav on mobile
-            "fixed bottom-0 left-0 right-0 z-100 pb-safe",
+            "fixed bottom-0 left-0 right-0 z-100",
             // "normal" nav on desktop
             "md:static md:pb-0",
           ]}
         >
-          <a>Words</a>
-          <a>Search</a>
-          <a>Add</a>
-          <a>Quiz</a>
-          <a>Settings</a>
+          {navItems.map((item) => (
+            <a
+              class:list={[
+                navItemLayout,
+                { "nav-add -top-3 md:top-0": item.add },
+              ]}
+            >
+              <span
+                class:list={[
+                  "nav-icon md:hidden",
+                  {
+                    "flex size-12 items-center justify-center rounded-full":
+                      item.add,
+                  },
+                ]}
+              >
+                {item.icon}
+              </span>
+              <span class="nav-label">{item.label}</span>
+            </a>
+          ))}
         </nav>
       )}
     </header>
