@@ -21,6 +21,8 @@ chown -R node:node $metrics_db_dir
 
 gosu node node ./migrate-all.js
 
+// TODO: if you want to reset /mnt/data, put those commands here once after scraping
+
 # execute the main command as the user "node", see Dockerfile CMD
 exec gosu node "$@"
 

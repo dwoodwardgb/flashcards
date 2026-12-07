@@ -10,12 +10,12 @@
     "build": "astro build",
     "astro": "astro",
     "db:generate": "npm run db:generate:main && npm run db:generate:metrics",
-    "db:generate:main": "drizzle-kit generate --config=drizzle.main.config.js",
+    "db:generate:main": "drizzle-kit generate --config=drizzle.config.js",
     "db:generate:metrics": "drizzle-kit generate --config=drizzle.metrics.config.js",
     "db:migrate": "npm run db:migrate:main && npm run db:migrate:metrics",
-    "db:migrate:main": "drizzle-kit migrate --config=drizzle.main.config.js",
+    "db:migrate:main": "drizzle-kit migrate --config=drizzle.config.js",
     "db:migrate:metrics": "drizzle-kit migrate --config=drizzle.metrics.config.js",
-    "db:studio:main": "drizzle-kit studio --config=drizzle.main.config.js",
+    "db:studio:main": "drizzle-kit studio --config=drizzle.config.js",
     "db:studio:metrics": "drizzle-kit studio --config=drizzle.metrics.config.js"
   },
   "dependencies": {
