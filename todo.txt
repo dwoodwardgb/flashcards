@@ -1,4 +1,3 @@
-- [ ] Download prod db, then check it into repo
 - [ ] setup a demo page that renders the phrases after consent from the seed. There should also be a reset button. NOTE: may need a flag in the phrases table
 - [ ] clean the production /mnt/data etc
 - [ ] rebuild functionality brick by brick

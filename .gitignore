@@ -23,3 +23,7 @@ metrics.db
 metrics.db-*
 app.db
 app.db-*
+
+
+second-self-*.json
+
