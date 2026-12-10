@@ -58,6 +58,11 @@ const navItems: NavItem[] = [
           Home
         </a>
         <button class:list={actionItemLayout}>Theme</button>
+        {isLoggedIn && (
+          <a href="/demo" class:list={actionItemLayout}>
+            Demo
+          </a>
+        )}
         {!isLoggedIn && (
           <a href="/login" class:list={actionItemLayout}>
             Log In

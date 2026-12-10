@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const { app } = Astro.locals;
+
+// TODO: idempotent add from demo dataset...
+const phrases = await app.db.db.select().from("phrases");
+---
+
+<BaseLayout title="Login">
+  <ul></ul>
+</BaseLayout>

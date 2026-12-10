@@ -6,3 +6,6 @@ If SSR performance/throughput is critical, consider the following:
 - Swapping out React for Solid
 - Moving to bun (you'll have to hand roll an adapter and logger, but it will be extremely thin)
 
+# Database stuff
+
+- To generate types from existing db, use generate
