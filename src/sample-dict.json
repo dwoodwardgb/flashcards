@@ -1,380 +1,318 @@
 [
   {
-    "id": 1,
     "traditional": "我",
     "pinyin": "wǒ",
-    "english": "I",
-    "pronunciationUrl": null
+    "english": "I"
   },
   {
-    "id": 2,
     "traditional": "你",
     "pinyin": "nǐ",
-    "english": "you",
-    "pronunciationUrl": null
+    "english": "you"
   },
   {
-    "id": 3,
     "traditional": "再",
     "pinyin": "zài",
-    "english": "again",
-    "pronunciationUrl": null
+    "english": "again"
   },
   {
-    "id": 4,
     "traditional": "見",
     "pinyin": "jiàn",
-    "english": "meet",
-    "pronunciationUrl": null
+    "english": "meet"
   },
   {
-    "id": 5,
     "traditional": "好",
     "pinyin": "hǎo",
-    "english": "good",
-    "pronunciationUrl": null
+    "english": "good"
   },
   {
-    "id": 6,
     "traditional": "魚",
     "pinyin": "yú",
-    "english": "fish",
-    "pronunciationUrl": null
+    "english": "fish"
   },
   {
-    "id": 7,
     "traditional": "牛",
     "pinyin": "niú",
-    "english": "cow",
-    "pronunciationUrl": null
+    "english": "cow"
   },
   {
-    "id": 8,
     "traditional": "肉",
     "pinyin": "roù",
-    "english": "meat",
-    "pronunciationUrl": null
+    "english": "meat"
   },
   {
     "id": 9,
     "traditional": "雞",
     "pinyin": "jī",
-    "english": "chicken",
-    "pronunciationUrl": null
+    "english": "chicken"
   },
   {
     "id": 10,
     "traditional": "一",
     "pinyin": "yī",
-    "english": "one",
-    "pronunciationUrl": null
+    "english": "one"
   },
   {
     "id": 11,
     "traditional": "二",
     "pinyin": "èr",
-    "english": "two",
-    "pronunciationUrl": null
+    "english": "two"
   },
   {
     "id": 12,
     "traditional": "三",
     "pinyin": "san",
-    "english": "three",
-    "pronunciationUrl": null
+    "english": "three"
   },
   {
     "id": 13,
     "traditional": "四",
     "pinyin": "sì",
-    "english": "four",
-    "pronunciationUrl": null
+    "english": "four"
   },
   {
     "id": 14,
     "traditional": "五",
     "pinyin": "wǔ",
-    "english": "five",
-    "pronunciationUrl": null
+    "english": "five"
   },
   {
     "id": 15,
     "traditional": "六",
     "pinyin": "liù",
-    "english": "six",
-    "pronunciationUrl": null
+    "english": "six"
   },
   {
     "id": 16,
     "traditional": "七",
     "pinyin": "qī",
-    "english": "seven",
-    "pronunciationUrl": null
+    "english": "seven"
   },
   {
     "id": 17,
     "traditional": "八",
     "pinyin": "bā",
-    "english": "eight",
-    "pronunciationUrl": null
+    "english": "eight"
   },
   {
     "id": 18,
     "traditional": "九",
     "pinyin": "jiǔ",
-    "english": "nine",
-    "pronunciationUrl": null
+    "english": "nine"
   },
   {
     "id": 19,
     "traditional": "十",
     "pinyin": "shí",
-    "english": "ten",
-    "pronunciationUrl": null
+    "english": "ten"
   },
   {
     "id": 20,
     "traditional": "零",
     "pinyin": "líng",
-    "english": "zero",
-    "pronunciationUrl": null
+    "english": "zero"
   },
   {
     "id": 21,
     "traditional": "百",
     "pinyin": "bǎi",
-    "english": "hundred",
-    "pronunciationUrl": null
+    "english": "hundred"
   },
   {
     "id": 22,
     "traditional": "元",
     "pinyin": "yuán",
-    "english": "Yuan",
-    "pronunciationUrl": null
+    "english": "Yuan"
   },
   {
     "id": 23,
     "traditional": "邀請",
     "pinyin": "yāoqǐng",
-    "english": "invite",
-    "pronunciationUrl": null
+    "english": "invite"
   },
   {
     "id": 24,
     "traditional": "說",
     "pinyin": "shuō",
-    "english": "say",
-    "pronunciationUrl": null
+    "english": "say"
   },
   {
     "id": 25,
     "traditional": "姐",
     "pinyin": "jiě",
-    "english": "sister",
-    "pronunciationUrl": null
+    "english": "sister"
   },
   {
     "id": 26,
     "traditional": "弟",
     "pinyin": "dì",
-    "english": "brother",
-    "pronunciationUrl": null
+    "english": "brother"
   },
   {
     "id": 27,
     "traditional": "禱告",
     "pinyin": "dǎogào",
-    "english": "Pray",
-    "pronunciationUrl": null
+    "english": "Pray"
   },
   {
     "id": 28,
     "traditional": "想",
     "pinyin": "xiǎng",
-    "english": "want",
-    "pronunciationUrl": null
+    "english": "want"
   },
   {
     "id": 29,
     "traditional": "上",
     "pinyin": "shàng",
-    "english": "up",
-    "pronunciationUrl": null
+    "english": "up"
   },
   {
     "id": 30,
     "traditional": "樓上",
     "pinyin": "lóushàng",
-    "english": "upstairs",
-    "pronunciationUrl": null
+    "english": "upstairs"
   },
   {
     "id": 31,
     "traditional": "黑",
     "pinyin": "hēi",
-    "english": "black",
-    "pronunciationUrl": null
+    "english": "black"
   },
   {
     "id": 32,
     "traditional": "包",
     "pinyin": "bāo",
-    "english": "wrap",
-    "pronunciationUrl": null
+    "english": "wrap"
   },
   {
     "id": 33,
     "traditional": "抱",
     "pinyin": "bào",
-    "english": "carry",
-    "pronunciationUrl": null
+    "english": "carry"
   },
   {
     "id": 34,
     "traditional": "寶",
     "pinyin": "bǎo",
-    "english": "treasure",
-    "pronunciationUrl": null
+    "english": "treasure"
   },
   {
     "id": 35,
     "traditional": "白",
     "pinyin": "bái",
-    "english": "white",
-    "pronunciationUrl": null
+    "english": "white"
   },
   {
     "id": 36,
     "traditional": "水",
     "pinyin": "shuǐ",
-    "english": "water",
-    "pronunciationUrl": null
+    "english": "water"
   },
   {
     "id": 38,
     "traditional": "學",
     "pinyin": "xué",
-    "english": "study",
-    "pronunciationUrl": null
+    "english": "study"
   },
   {
     "id": 39,
     "traditional": "要",
     "pinyin": "yào",
-    "english": "want",
-    "pronunciationUrl": null
+    "english": "want"
   },
   {
     "id": 40,
     "traditional": "中文",
     "pinyin": "zhōngwén",
-    "english": "Chinese",
-    "pronunciationUrl": null
+    "english": "Chinese"
   },
   {
     "id": 41,
     "traditional": "去",
     "pinyin": "qù",
-    "english": "go",
-    "pronunciationUrl": null
+    "english": "go"
   },
   {
     "id": 42,
     "traditional": "出",
     "pinyin": "chū",
-    "english": "out",
-    "pronunciationUrl": null
+    "english": "out"
   },
   {
     "id": 43,
     "traditional": "下",
     "pinyin": "xià",
-    "english": "down",
-    "pronunciationUrl": null
+    "english": "down"
   },
   {
     "id": 44,
     "traditional": "中",
     "pinyin": "zhōng",
-    "english": "middle",
-    "pronunciationUrl": null
+    "english": "middle"
   },
   {
     "id": 45,
     "traditional": "很",
     "pinyin": "hěn",
-    "english": "very",
-    "pronunciationUrl": null
+    "english": "very"
   },
   {
     "id": 46,
     "traditional": "也",
     "pinyin": "yě",
-    "english": "also",
-    "pronunciationUrl": null
+    "english": "also"
   },
   {
     "id": 47,
     "traditional": "有",
     "pinyin": "yǒu",
-    "english": "have",
-    "pronunciationUrl": null
+    "english": "have"
   },
   {
     "id": 48,
     "traditional": "时候",
     "pinyin": "shíhòu",
-    "english": "when",
-    "pronunciationUrl": null
+    "english": "when"
   },
   {
     "id": 49,
     "traditional": "是",
     "pinyin": "shì",
-    "english": "to be",
-    "pronunciationUrl": null
+    "english": "to be"
   },
   {
     "id": 50,
     "traditional": "他們",
     "pinyin": "tāmen",
-    "english": "they",
-    "pronunciationUrl": null
+    "english": "they"
   },
   {
     "id": 51,
     "traditional": "被",
     "pinyin": "bèi",
-    "english": "quilt",
-    "pronunciationUrl": null
+    "english": "quilt"
   },
   {
     "id": 52,
     "traditional": "火",
     "pinyin": "huǒ",
-    "english": "fire",
-    "pronunciationUrl": null
+    "english": "fire"
   },
   {
     "id": 53,
     "traditional": "吃",
     "pinyin": "chī",
-    "english": "eat",
-    "pronunciationUrl": null
+    "english": "eat"
   },
   {
     "id": 54,
     "traditional": "晚",
     "pinyin": "wǎn",
-    "english": "night",
-    "pronunciationUrl": null
+    "english": "night"
   },
   {
     "id": 55,
     "traditional": "害怕",
     "pinyin": "hàipà",
-    "english": "fear",
-    "pronunciationUrl": null
+    "english": "fear"
   }
 ]

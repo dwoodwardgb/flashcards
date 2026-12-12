@@ -83,6 +83,9 @@ export const phrase = sqliteTable(
     traditional: text().notNull(),
     pinyin: text().notNull(),
     english: text().notNull(),
+    // TODO: migrate to two seprate fks, populated optionally
+    // TODO: check('one_target', sql`((${t.postId} IS NOT NULL) + (${t.pageId} IS NOT NULL)) = 1`),
+    // TODO: index('comments_post_id_idx').on(t.postId).where(sql`${t.postId} IS NOT NULL`)
     userId: text("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),

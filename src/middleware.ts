@@ -1,6 +1,12 @@
 import { defineMiddleware } from "astro:middleware";
 import * as env from "astro:env/server";
+import type { User, Session } from "better-auth";
 import { App } from "./lib/app";
+
+type UserInfo = {
+  user: User | null;
+  session: Session | null;
+};
 
 declare global {
   namespace App {
@@ -8,6 +14,8 @@ declare global {
       isDark: boolean;
       isLoggedIn: boolean;
       app: App;
+      _usr: UserInfo | undefined;
+      getUser: () => Promise<UserInfo>;
     }
   }
 }
@@ -22,6 +30,7 @@ if (globalThis.__app) {
 }
 globalThis.__app = new App(env);
 
+// TODO: auth guards
 export const onRequest = defineMiddleware(async (context, next) => {
   const app = globalThis.__app!;
 
@@ -29,6 +38,20 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (context.url.pathname.startsWith("/api/auth/")) {
     return app.betterAuth.handler(context.request);
   }
+
+  context.locals.getUser = async () => {
+    if (context.locals._usr) {
+      return context.locals._usr;
+    }
+    const data = await app.betterAuth.api.getSession({
+      headers: context.request.headers,
+    });
+    if (!data) {
+      throw new Error("couldn't find session");
+    }
+    context.locals._usr = { user: data.user, session: data.session };
+    return context.locals._usr;
+  };
 
   // setting astro locals
   context.locals.app = app;

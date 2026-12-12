@@ -1,10 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { eq, and } from "drizzle-orm";
+import { phrase } from "../db/main/schema";
 
 const { app } = Astro.locals;
 
-// TODO: idempotent add from demo dataset...
-const phrases = await app.db.db.select().from("phrases");
+const { user } = await Astro.locals.getUser();
+if (!user) {
+  throw new Error("you must be logged in");
+}
+
+let phrases = await app.db.db
+  .select()
+  .from(app.db.schema.phrase)
+  .where(and(eq(phrase.userId, user.id), eq(phrase.isDemo, true)));
+
+if (phrases.length === 0) {
+  const data = (await import("../sample-dict.json")).default as any[];
+  const toInsert = data.map((row: any) => {
+    row.isDemo = true;
+    return row;
+  });
+  await app.db.db.insert(app.db.schema.phrase).values(toInsert);
+  phrases = await app.db.db
+    .select()
+    .from(app.db.schema.phrase)
+    .where(and(eq(phrase.userId, user.id), eq(phrase.isDemo, true)));
+}
 ---
 
 <BaseLayout title="Login">
