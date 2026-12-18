@@ -1,15 +1,12 @@
 import { drizzle } from "drizzle-orm/node-sqlite";
 import { sql } from "drizzle-orm";
-import * as schema from "../db/main/schema";
+import { relations } from "../db/main/relations";
 
 export class AppDb {
   db;
-  schema;
 
   constructor(url: string) {
-    this.db = drizzle(url);
-    this.schema = schema;
-
+    this.db = drizzle(url, { relations });
     this.db.run(sql`PRAGMA foreign_keys = ON;`);
     this.db.run(sql`PRAGMA journal_mode = WAL;`);
     this.db.run(sql`PRAGMA synchronous = NORMAL;`);

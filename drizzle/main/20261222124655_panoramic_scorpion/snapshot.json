@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "23cc6552-55bc-4547-8c69-ff52f0b41087",
+  "id": "6441b8b2-e639-44c6-ab48-08c733a42d13",
   "prevIds": [
-    "552163a7-d1d0-4f06-b64b-a29f4611fa44"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
@@ -198,11 +198,21 @@
     },
     {
       "type": "text",
-      "notNull": true,
+      "notNull": false,
       "autoincrement": false,
       "default": null,
       "generated": null,
       "name": "user_id",
+      "entityType": "columns",
+      "table": "phrase"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "session_id",
       "entityType": "columns",
       "table": "phrase"
     },
@@ -478,6 +488,21 @@
     },
     {
       "columns": [
+        "session_id"
+      ],
+      "tableTo": "session",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_phrase_session_id_session_id_fk",
+      "entityType": "fks",
+      "table": "phrase"
+    },
+    {
+      "columns": [
         "user_id"
       ],
       "tableTo": "user",
@@ -586,9 +611,23 @@
         }
       ],
       "isUnique": false,
-      "where": null,
+      "where": "\"phrase\".\"user_id\" IS NOT NULL",
       "origin": "manual",
       "name": "phrase_user_id_idx",
+      "entityType": "indexes",
+      "table": "phrase"
+    },
+    {
+      "columns": [
+        {
+          "value": "session_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": "\"phrase\".\"session_id\" IS NOT NULL",
+      "origin": "manual",
+      "name": "phrase_session_id_idx",
       "entityType": "indexes",
       "table": "phrase"
     },

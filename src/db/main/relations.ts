@@ -13,7 +13,6 @@ export const relations = defineRelations(schema, (r) => {
       usesr: r.one.user({
         from: r.phrase.userId,
         to: r.user.id,
-        optional: false,
       }),
     },
   };

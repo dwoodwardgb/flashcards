@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { sqliteTable, text, integer, index } from "drizzle-orm/sqlite-core";
 
 export const user = sqliteTable("user", {
@@ -83,12 +84,10 @@ export const phrase = sqliteTable(
     traditional: text().notNull(),
     pinyin: text().notNull(),
     english: text().notNull(),
-    // TODO: migrate to two seprate fks, populated optionally
-    // TODO: check('one_target', sql`((${t.postId} IS NOT NULL) + (${t.pageId} IS NOT NULL)) = 1`),
-    // TODO: index('comments_post_id_idx').on(t.postId).where(sql`${t.postId} IS NOT NULL`)
-    userId: text("user_id")
-      .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
+    userId: text("user_id").references(() => user.id, { onDelete: "cascade" }),
+    sessionId: text("session_id").references(() => session.id, {
+      onDelete: "cascade",
+    }),
     isDemo: integer({ mode: "boolean" }).default(false),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
@@ -102,6 +101,13 @@ export const phrase = sqliteTable(
     index("traditional_idx").on(table.traditional),
     index("pinyin_idx").on(table.pinyin),
     index("english_idx").on(table.english),
-    index("phrase_user_id_idx").on(table.userId),
+    index("phrase_user_id_idx")
+      .on(table.userId)
+      .where(sql`${table.userId} IS NOT NULL`),
+    index("phrase_session_id_idx")
+      .on(table.sessionId)
+      .where(sql`${table.sessionId} IS NOT NULL`),
+    // NOTE: optionally, add this to enforce mutual exclusion, we don't need it for now:
+    // check('one_target', sql`((${t.userId} IS NOT NULL) + (${t.sessionId} IS NOT NULL)) = 1`),
   ],
 );

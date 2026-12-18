@@ -12,23 +12,32 @@ if (!user) {
 
 let phrases = await app.db.db
   .select()
-  .from(app.db.schema.phrase)
+  .from(phrase)
   .where(and(eq(phrase.userId, user.id), eq(phrase.isDemo, true)));
 
+// TODO: incorporate schema changes to use session id for demo instead maybe???
 if (phrases.length === 0) {
   const data = (await import("../sample-dict.json")).default as any[];
   const toInsert = data.map((row: any) => {
     row.isDemo = true;
     return row;
   });
-  await app.db.db.insert(app.db.schema.phrase).values(toInsert);
+  await app.db.db.insert(phrase).values(toInsert);
   phrases = await app.db.db
     .select()
-    .from(app.db.schema.phrase)
+    .from(phrase)
     .where(and(eq(phrase.userId, user.id), eq(phrase.isDemo, true)));
 }
 ---
 
 <BaseLayout title="Login">
-  <ul></ul>
+  <ul>
+    {phrases.map((p) => {
+      return (
+        <li>
+          {p.traditional} - {p.pinyin} - {p.english}
+        </li>
+      );
+    })}
+  </ul>
 </BaseLayout>
