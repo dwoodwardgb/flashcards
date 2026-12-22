@@ -46,18 +46,23 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const data = await app.betterAuth.api.getSession({
       headers: context.request.headers,
     });
-    if (!data) {
-      throw new Error("couldn't find session");
+    if (data) {
+      context.locals._usr = { user: data.user, session: data.session };
+    } else {
+      context.locals._usr = { user: null, session: null };
     }
-    context.locals._usr = { user: data.user, session: data.session };
     return context.locals._usr;
   };
 
   // setting astro locals
   context.locals.app = app;
   context.locals.isLoggedIn = context.cookies.has("better-auth.session_token");
+
   context.locals.isDark =
     context.request.headers.get("Sec-CH-Prefers-Color-Scheme") === "dark";
+
+  // NOTE: this forces the session to exist
+  context.session?.set("foo", "bar");
 
   const response = await next();
 

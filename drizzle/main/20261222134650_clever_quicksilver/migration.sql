@@ -21,12 +21,11 @@ CREATE TABLE `phrase` (
 	`pinyin` text NOT NULL,
 	`english` text NOT NULL,
 	`user_id` text,
-	`session_id` text,
+	`guestId` text,
 	`isDemo` integer DEFAULT false,
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
-	CONSTRAINT `fk_phrase_user_id_user_id_fk` FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE CASCADE,
-	CONSTRAINT `fk_phrase_session_id_session_id_fk` FOREIGN KEY (`session_id`) REFERENCES `session`(`id`) ON DELETE CASCADE
+	CONSTRAINT `fk_phrase_user_id_user_id_fk` FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE CASCADE
 );
 --> statement-breakpoint
 CREATE TABLE `session` (
@@ -64,4 +63,4 @@ CREATE INDEX `traditional_idx` ON `phrase` (`traditional`);--> statement-breakpo
 CREATE INDEX `pinyin_idx` ON `phrase` (`pinyin`);--> statement-breakpoint
 CREATE INDEX `english_idx` ON `phrase` (`english`);--> statement-breakpoint
 CREATE INDEX `phrase_user_id_idx` ON `phrase` (`user_id`) WHERE "phrase"."user_id" IS NOT NULL;--> statement-breakpoint
-CREATE INDEX `phrase_session_id_idx` ON `phrase` (`session_id`) WHERE "phrase"."session_id" IS NOT NULL;
+CREATE INDEX `phrase_session_id_idx` ON `phrase` (`guestId`) WHERE "phrase"."guestId" IS NOT NULL;

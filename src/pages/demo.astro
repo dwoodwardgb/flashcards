@@ -1,32 +1,40 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { eq, and } from "drizzle-orm";
+import { eq, and, or } from "drizzle-orm";
+import assert from "node:assert";
 import { phrase } from "../db/main/schema";
 
 const { app } = Astro.locals;
 
 const { user } = await Astro.locals.getUser();
-if (!user) {
-  throw new Error("you must be logged in");
-}
+assert.ok(Astro.session?.sessionID);
+const isLoggedIn = !!user;
+const userWhereClause = isLoggedIn
+  ? eq(phrase.userId, user.id)
+  : eq(phrase.guestId, Astro.session!.sessionID);
 
 let phrases = await app.db.db
   .select()
   .from(phrase)
-  .where(and(eq(phrase.userId, user.id), eq(phrase.isDemo, true)));
+  .where(and(userWhereClause, eq(phrase.isDemo, true)));
 
-// TODO: incorporate schema changes to use session id for demo instead maybe???
 if (phrases.length === 0) {
   const data = (await import("../sample-dict.json")).default as any[];
   const toInsert = data.map((row: any) => {
     row.isDemo = true;
+    if (isLoggedIn) {
+      row.userId = user.id;
+    } else {
+      row.guestId = Astro.session!.sessionID;
+    }
     return row;
   });
+  // TODO: add a setInterval cron that deletes guest demo data after 24 hours
   await app.db.db.insert(phrase).values(toInsert);
   phrases = await app.db.db
     .select()
     .from(phrase)
-    .where(and(eq(phrase.userId, user.id), eq(phrase.isDemo, true)));
+    .where(and(userWhereClause, eq(phrase.isDemo, true)));
 }
 ---
 

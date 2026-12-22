@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, envField } from "astro/config";
+import { defineConfig, envField, sessionDrivers } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
 import node from "@astrojs/node";
@@ -27,4 +27,7 @@ export default defineConfig({
     // because of how Fly.io proxy chunks and compresses responses. See https://fly.io/docs/reference/content-encoding/
     experimentalDisableStreaming: true,
   }),
+  session: {
+    driver: sessionDrivers.lruCache({ max: 1000 }),
+  },
 });

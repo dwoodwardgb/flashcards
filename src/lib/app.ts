@@ -2,6 +2,7 @@ import type * as env from "astro:env/server";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { AppDb } from "./appDb";
+import * as appSchema from "../db/main/schema";
 import { MetricsDb } from "./metricsDb";
 
 type Env = Omit<typeof env, "getSecret">;
@@ -12,7 +13,7 @@ function createAuth(db: AppDb) {
   return betterAuth({
     database: drizzleAdapter(db.db, {
       provider: "sqlite",
-      schema: db.schema,
+      schema: appSchema,
     }),
     emailAndPassword: {
       enabled: true,

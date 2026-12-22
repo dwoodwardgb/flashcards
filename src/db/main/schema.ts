@@ -85,9 +85,8 @@ export const phrase = sqliteTable(
     pinyin: text().notNull(),
     english: text().notNull(),
     userId: text("user_id").references(() => user.id, { onDelete: "cascade" }),
-    sessionId: text("session_id").references(() => session.id, {
-      onDelete: "cascade",
-    }),
+    // NOTE: this is Astro's session ID
+    guestId: text("guestId"),
     isDemo: integer({ mode: "boolean" }).default(false),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
@@ -105,8 +104,8 @@ export const phrase = sqliteTable(
       .on(table.userId)
       .where(sql`${table.userId} IS NOT NULL`),
     index("phrase_session_id_idx")
-      .on(table.sessionId)
-      .where(sql`${table.sessionId} IS NOT NULL`),
+      .on(table.guestId)
+      .where(sql`${table.guestId} IS NOT NULL`),
     // NOTE: optionally, add this to enforce mutual exclusion, we don't need it for now:
     // check('one_target', sql`((${t.userId} IS NOT NULL) + (${t.sessionId} IS NOT NULL)) = 1`),
   ],
